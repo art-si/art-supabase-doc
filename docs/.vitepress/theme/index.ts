@@ -1,3 +1,4 @@
+import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import HomeOverview from './HomeOverview.vue'
 import './style.css'
@@ -7,4 +8,4 @@ export default {
   enhanceApp({ app }) {
     app.component('HomeOverview', HomeOverview)
   },
-}
+} satisfies Theme

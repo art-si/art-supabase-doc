@@ -2,7 +2,8 @@ import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
 
-const defaultPublicBase = '/art-supabase-doc/'
+const defaultSiteUrl = new URL('https://art-si.github.io/art-supabase-doc/')
+const defaultPublicBase = defaultSiteUrl.pathname
 const publicBase = (process.env.DOCS_BASE || defaultPublicBase).replace(/([^/])$/, '$1/')
 const configuredSiteUrl = process.env.DOCS_SITE_URL
 
@@ -15,13 +16,11 @@ const sitemapHostname = (() => {
     if (publicBase !== defaultPublicBase) {
       throw new Error('DOCS_SITE_URL is required when DOCS_BASE differs from the default')
     }
-    return 'https://art-si.github.io/art-supabase-doc/'
+    return defaultSiteUrl.href
   }
 
-  let siteUrl: URL
-  try {
-    siteUrl = new URL(configuredSiteUrl)
-  } catch {
+  const siteUrl = URL.parse(configuredSiteUrl)
+  if (!siteUrl) {
     throw new Error('DOCS_SITE_URL must be an absolute http(s) URL')
   }
 
